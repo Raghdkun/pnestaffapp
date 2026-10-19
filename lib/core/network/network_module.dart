@@ -4,6 +4,7 @@ import 'package:injectable/injectable.dart';
 import 'package:pnestaffapp/core/config/flavor.dart';
 import 'package:pnestaffapp/core/constants/app_constants.dart';
 import 'package:pnestaffapp/core/network/interceptors/auth_interceptor.dart';
+import 'package:pnestaffapp/core/network/retry_policy.dart';
 import 'package:pnestaffapp/core/tenant/tenant_endpoints.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
@@ -40,6 +41,7 @@ abstract class NetworkModule {
           Duration(seconds: 1),
           Duration(seconds: 2),
         ],
+        retryEvaluator: shouldRetryRequest,
       ),
     );
 

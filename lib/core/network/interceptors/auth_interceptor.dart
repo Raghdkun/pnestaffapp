@@ -78,21 +78,56 @@ class AuthInterceptor extends Interceptor {
       return handler.next(err);
     }
 
+    final String? newToken;
     try {
-      final newToken = await _refresh();
-      if (newToken == null) {
-        await _endSession();
-        return handler.next(err);
+      newToken = await _refresh();
+    } on DioException catch (e, s) {
+      _logger.w('Token refresh failed', error: e, stackTrace: s);
+      // Auth server busy (429/5xx) or unreachable: the token may be fine, so
+      // keep the session and surface *that* error — passing the 401 on would
+      // make the app sign the user out.
+      if (_isTransient(e)) {
+        return handler.next(
+          DioException(
+            requestOptions: err.requestOptions,
+            response: e.response,
+            type: e.type,
+            error: e.error,
+            message: e.message,
+          ),
+        );
       }
-      final options = err.requestOptions
-        ..headers[_authHeader] = 'Bearer $newToken';
-      final response = await _bareDio.fetch<dynamic>(options);
-      return handler.resolve(response);
+      await _endSession();
+      return handler.next(err);
     } on Object catch (e, s) {
-      _logger.w('Token refresh/retry failed', error: e, stackTrace: s);
+      _logger.w('Token refresh failed', error: e, stackTrace: s);
       await _endSession();
       return handler.next(err);
     }
+    if (newToken == null) {
+      await _endSession();
+      return handler.next(err);
+    }
+
+    final options = err.requestOptions
+      ..headers[_authHeader] = 'Bearer $newToken';
+    try {
+      final response = await _bareDio.fetch<dynamic>(options);
+      return handler.resolve(response);
+    } on DioException catch (e, s) {
+      _logger.w('Retry after token refresh failed', error: e, stackTrace: s);
+      // Only a fresh token being rejected means the session is gone; any
+      // other failure (busy, offline, 404, 422) is the request's own error.
+      if (e.response?.statusCode == 401) await _endSession();
+      return handler.next(e);
+    }
+  }
+
+  /// No response at all (offline, timeout) or a 429/5xx: the server couldn't
+  /// answer, which says nothing about whether the token is still valid.
+  bool _isTransient(DioException e) {
+    final status = e.response?.statusCode;
+    return status == null || status == 429 || status >= 500;
   }
 
   Future<String?> _refresh() =>

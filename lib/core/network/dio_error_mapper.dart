@@ -41,6 +41,23 @@ AppException _mapBadResponse(DioException e) {
       errors: _extractFieldErrors(data),
     );
   }
+  // Rate limited / overloaded: fixed messages (the server's are terse, e.g.
+  // "Too Many Attempts.") and deliberately not auth failures — a busy server
+  // must never sign the user out.
+  if (status == 429) {
+    return ServerException(
+      'Too many requests, please wait a moment',
+      statusCode: status,
+      cause: e,
+    );
+  }
+  if (status == 503) {
+    return ServerException(
+      'Service busy, please try again shortly',
+      statusCode: status,
+      cause: e,
+    );
+  }
   return ServerException(
     message ?? 'Server error ($status)',
     statusCode: status,
