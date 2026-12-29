@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:injectable/injectable.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pnestaffapp/core/router/app_routes.dart';
 import 'package:pnestaffapp/core/router/go_router_refresh_stream.dart';
 import 'package:pnestaffapp/core/router/transitions.dart';
@@ -21,7 +21,7 @@ import 'package:pnestaffapp/features/tenant/presentation/view/enter_domain_page.
 /// route uses a fade-through transition ([fadeThroughPage]).
 @lazySingleton
 class AppRouter {
-  AppRouter(this._authBloc);
+  new(this._authBloc);
 
   final AuthBloc _authBloc;
 
@@ -138,7 +138,7 @@ class AppRouter {
 }
 
 class _RouterErrorScreen extends StatelessWidget {
-  const _RouterErrorScreen({required this.message});
+  const new({required this.message});
 
   final String message;
 

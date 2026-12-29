@@ -3,7 +3,7 @@ import 'package:pnestaffapp/core/notifications/notification_channels.dart';
 /// A displayable notification. `route` (when set) is stored as the payload and
 /// used to deep-link when the user taps the notification.
 class AppNotification {
-  const AppNotification({
+  const new({
     required this.id,
     required this.title,
     required this.body,

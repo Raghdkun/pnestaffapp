@@ -4,7 +4,7 @@ import 'package:pnestaffapp/core/config/flavor.dart';
 import 'package:pnestaffapp/core/tenant/tenant_endpoints.dart';
 import 'package:pnestaffapp/core/tenant/tenant_storage.dart';
 
-class _MockTenantStorage extends Mock implements TenantStorage {}
+class _MockTenantStorage extends Mock implements TenantStorage;
 
 void main() {
   late _MockTenantStorage storage;

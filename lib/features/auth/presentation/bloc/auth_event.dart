@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 sealed class AuthEvent extends Equatable {
-  const AuthEvent();
+  const new();
 
   @override
   List<Object?> get props => [];
@@ -9,11 +9,11 @@ sealed class AuthEvent extends Equatable {
 
 /// Dispatched at startup to restore + validate the persisted session.
 class AuthCheckRequested extends AuthEvent {
-  const AuthCheckRequested();
+  const new();
 }
 
 class AuthLoginRequested extends AuthEvent {
-  const AuthLoginRequested({required this.employeeId, required this.password});
+  const new({required this.employeeId, required this.password});
 
   final int employeeId;
   final String password;
@@ -23,15 +23,15 @@ class AuthLoginRequested extends AuthEvent {
 }
 
 class AuthLogoutRequested extends AuthEvent {
-  const AuthLogoutRequested();
+  const new();
 }
 
 /// Fired (via [SessionExpiredNotifier]) when a token refresh fails server-side.
 class AuthSessionExpired extends AuthEvent {
-  const AuthSessionExpired();
+  const new();
 }
 
 /// Re-fetches the employee profile (`GET /auth/employee/me`).
 class AuthRefreshRequested extends AuthEvent {
-  const AuthRefreshRequested();
+  const new();
 }

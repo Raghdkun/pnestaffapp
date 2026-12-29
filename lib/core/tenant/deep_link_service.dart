@@ -21,7 +21,7 @@ import 'package:pnestaffapp/core/utils/app_logger.dart';
 /// keeping `AuthBloc` state and the cleared token storage in sync.
 @lazySingleton
 class DeepLinkService {
-  DeepLinkService(this._resolver, this._logger) : _appLinks = AppLinks();
+  new(this._resolver, this._logger) : _appLinks = AppLinks();
 
   final TenantDomainResolver _resolver;
   final AppLogger _logger;

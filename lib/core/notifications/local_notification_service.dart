@@ -20,11 +20,7 @@ void notificationTapBackground(NotificationResponse response) {
 /// and tap → deep-link routing (via [NotificationRouter]).
 @LazySingleton(as: NotificationService)
 class LocalNotificationService implements NotificationService {
-  LocalNotificationService(
-    this._plugin,
-    this._notificationRouter,
-    this._logger,
-  );
+  new(this._plugin, this._notificationRouter, this._logger);
 
   final FlutterLocalNotificationsPlugin _plugin;
   final NotificationRouter _notificationRouter;

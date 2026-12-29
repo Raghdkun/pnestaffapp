@@ -5,7 +5,7 @@ import 'package:pnestaffapp/features/auth/domain/repositories/auth_repository.da
 
 @injectable
 class Login {
-  const Login(this._repository);
+  const new(this._repository);
 
   final AuthRepository _repository;
 

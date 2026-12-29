@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Themed text field. Decoration comes from `inputDecorationTheme` in
 /// `AppTheme`; this just wires up the common props ergonomically.
 class AppTextField extends StatelessWidget {
-  const AppTextField({
+  const new({
     required this.controller,
     this.label,
     this.hint,

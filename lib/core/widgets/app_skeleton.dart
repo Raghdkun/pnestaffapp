@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pnestaffapp/core/extensions/context_extensions.dart';
 import 'package:shimmer/shimmer.dart';
 
 /// A single shimmering placeholder block. Compose several to build a loading
 /// skeleton that mirrors the real content's layout.
 class AppSkeleton extends StatelessWidget {
-  const AppSkeleton({
+  const new({
     this.width,
     this.height = 14,
     this.radius = 8,

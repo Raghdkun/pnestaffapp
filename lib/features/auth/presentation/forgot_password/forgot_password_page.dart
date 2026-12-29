@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pnestaffapp/core/di/injection.dart';
 import 'package:pnestaffapp/core/extensions/context_extensions.dart';
 import 'package:pnestaffapp/core/router/app_routes.dart';
@@ -14,7 +14,7 @@ import 'package:pnestaffapp/features/auth/presentation/forgot_password/forgot_pa
 import 'package:pnestaffapp/features/auth/presentation/forgot_password/forgot_password_state.dart';
 
 class ForgotPasswordPage extends StatelessWidget {
-  const ForgotPasswordPage({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +26,7 @@ class ForgotPasswordPage extends StatelessWidget {
 }
 
 class _ForgotPasswordView extends StatefulWidget {
-  const _ForgotPasswordView();
+  const new();
 
   @override
   State<_ForgotPasswordView> createState() => _ForgotPasswordViewState();
@@ -98,10 +98,7 @@ class _ForgotPasswordViewState extends State<_ForgotPasswordView> {
                 padding: const EdgeInsets.all(AppSpacing.lg),
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 440),
-                  child: Form(
-                    key: _formKey,
-                    child: _buildStep(context, state),
-                  ),
+                  child: Form(key: _formKey, child: _buildStep(context, state)),
                 ),
               ),
             ),
@@ -233,7 +230,7 @@ class _ForgotPasswordViewState extends State<_ForgotPasswordView> {
 }
 
 class _StepColumn extends StatelessWidget {
-  const _StepColumn({
+  const new({
     required this.icon,
     required this.title,
     required this.subtitle,

@@ -10,6 +10,7 @@ import 'package:pnestaffapp/app/observer.dart';
 import 'package:pnestaffapp/core/background/background_task_service.dart';
 import 'package:pnestaffapp/core/config/flavor.dart';
 import 'package:pnestaffapp/core/di/injection.dart';
+import 'package:pnestaffapp/core/error/crash_reporting_service.dart';
 import 'package:pnestaffapp/core/notifications/notification_service.dart';
 import 'package:pnestaffapp/core/notifications/push_notification_service.dart';
 import 'package:pnestaffapp/core/tenant/deep_link_service.dart';
@@ -39,25 +40,31 @@ Future<void> bootstrap(FlavorConfig config) async {
       await configureDependencies(config.environment);
 
       final logger = getIt<AppLogger>();
+      final crashes = getIt<CrashReportingService>();
       Bloc.observer = const AppBlocObserver();
 
-      // Framework + isolate error handling (ready to forward to Crashlytics).
+      // Framework + isolate error handling. Logged always; sent to Crashlytics
+      // once it is enabled below (silently dropped before that).
       FlutterError.onError = (details) {
         logger.e(
           'FlutterError',
           error: details.exception,
           stackTrace: details.stack,
         );
+        crashes.recordFlutterError(details);
       };
       WidgetsBinding.instance.platformDispatcher.onError = (error, stack) {
         logger.e('Uncaught platform error', error: error, stackTrace: stack);
+        crashes.recordError(error, stack, fatal: true);
         return true;
       };
 
-      // Local notifications always; push only once Firebase is configured.
+      // Local notifications always; push and crash reporting only once
+      // Firebase is configured.
       await getIt<NotificationService>().initialize();
       if (await _initializeFirebase(logger)) {
         logger.i('Firebase initialized');
+        await crashes.enable();
         FirebaseMessaging.onBackgroundMessage(
           firebaseMessagingBackgroundHandler,
         );
@@ -75,6 +82,7 @@ Future<void> bootstrap(FlavorConfig config) async {
       if (updates.isAvailable) {
         final patch = await updates.currentPatchNumber();
         logger.i('Shorebird active — patch: ${patch ?? 'none (base release)'}');
+        crashes.setKey('shorebird_patch', patch ?? 0);
         unawaited(updates.checkForUpdate());
       }
 
@@ -99,6 +107,7 @@ Future<void> bootstrap(FlavorConfig config) async {
           error: error,
           stackTrace: stack,
         );
+        getIt<CrashReportingService>().recordError(error, stack, fatal: true);
       } else {
         debugPrint('Uncaught zone error: $error\n$stack');
       }

@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -7,9 +9,24 @@ plugins {
     // id("com.google.gms.google-services")
 }
 
+// Release signing. Put the Play upload key in android/key.properties (never
+// committed; see android/key.properties.example). Without it, release APKs
+// fall back to the debug key so `flutter run --release` still works locally,
+// but a release App Bundle (the only thing Play accepts) refuses to build:
+// a debug-signed .aab is never uploadable, so failing early beats a confusing
+// rejection in Play Console. Flutter hides Gradle warnings, hence a hard stop.
+val keystoreProperties = Properties().apply {
+    val file = rootProject.file("key.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+val hasReleaseKeystore = keystoreProperties.getProperty("storeFile") != null
+
 android {
     namespace = "com.pneunited.pnestaffapp"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications 23, permission_handler 13 and androidx.core
+    // 1.19 compile against API 37 (Flutter 3.50 still defaults to 36). This
+    // only affects compilation; runtime behaviour follows targetSdk.
+    compileSdk = maxOf(37, flutter.compileSdkVersion)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -21,8 +38,8 @@ android {
 
     defaultConfig {
         applicationId = "com.pneunited.pnestaffapp"
-        // Firebase requires minSdk 23.
-        minSdk = flutter.minSdkVersion
+        // Firebase needs 23; minSdk 24 is the project floor (see CLAUDE.md).
+        minSdk = maxOf(24, flutter.minSdkVersion)
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
@@ -47,11 +64,24 @@ android {
         }
     }
 
+    signingConfigs {
+        if (hasReleaseKeystore) {
+            create("release") {
+                storeFile = rootProject.file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (hasReleaseKeystore) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
         }
     }
 }
@@ -68,4 +98,18 @@ flutter {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+}
+
+// Only the tasks the build was asked for (`flutter build appbundle` requests
+// `bundle<Flavor>Release`), not the internal graph, where APK builds also run
+// tasks named bundle*.
+val requestsReleaseBundle = gradle.startParameter.taskNames.any { requested ->
+    val name = requested.substringAfterLast(':')
+    name.startsWith("bundle") && name.endsWith("Release")
+}
+if (!hasReleaseKeystore && requestsReleaseBundle) {
+    throw GradleException(
+        "android/key.properties is missing: a release App Bundle must be signed " +
+            "with the Play upload key. See docs/RELEASE.md (Android upload key).",
+    )
 }

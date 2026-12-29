@@ -5,7 +5,7 @@ import 'package:pnestaffapp/features/auth/data/models/employee_model.dart';
 
 /// A successful employee login: the bearer token + the authenticated employee.
 class LoginResult {
-  const LoginResult({required this.token, required this.employee});
+  const new({required this.token, required this.employee});
 
   final String token;
   final EmployeeModel employee;
@@ -41,7 +41,7 @@ abstract interface class AuthRemoteDataSource {
 
 @LazySingleton(as: AuthRemoteDataSource)
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
-  const AuthRemoteDataSourceImpl(this._api);
+  const new(this._api);
 
   final ApiClient _api;
 

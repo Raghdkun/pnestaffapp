@@ -4,7 +4,7 @@ import 'package:pnestaffapp/features/auth/domain/entities/employee.dart';
 /// because we flatten nested `global_roles[]` / `all_permissions[]` to name
 /// lists and shape `stores[]` into [EmployeeStore].
 class EmployeeModel {
-  const EmployeeModel({
+  const new({
     required this.id,
     required this.firstName,
     required this.lastName,
@@ -17,7 +17,7 @@ class EmployeeModel {
   });
 
   /// From the API `FullEmployee` payload.
-  factory EmployeeModel.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return EmployeeModel(
       id: _asInt(json['id']),
       firstName: (json['first_name'] ?? '') as String,
@@ -34,7 +34,7 @@ class EmployeeModel {
   }
 
   /// From the flat cache shape produced by [toCacheJson].
-  factory EmployeeModel.fromCacheJson(Map<String, dynamic> json) {
+  factory fromCacheJson(Map<String, dynamic> json) {
     return EmployeeModel(
       id: _asInt(json['id']),
       firstName: (json['first_name'] ?? '') as String,

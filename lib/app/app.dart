@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pnestaffapp/core/di/injection.dart';
 import 'package:pnestaffapp/core/notifications/notification_router.dart';
 import 'package:pnestaffapp/core/router/app_router.dart';
@@ -20,7 +20,7 @@ import 'package:pnestaffapp/l10n/generated/app_localizations.dart';
 /// `MaterialApp` whenever the [ThemeCubit] emits, so preset/mode/font/text-scale
 /// changes restyle the entire app live.
 class PneStaffApp extends StatelessWidget {
-  const PneStaffApp({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +36,7 @@ class PneStaffApp extends StatelessWidget {
 }
 
 class _AppView extends StatefulWidget {
-  const _AppView();
+  const new();
 
   @override
   State<_AppView> createState() => _AppViewState();

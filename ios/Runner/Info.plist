@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Pnestaffapp</string>
+	<string>PNE Staff</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -66,27 +66,23 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-	<!-- Permission usage strings surfaced by PermissionService. Trim to what you use. -->
-	<key>NSCameraUsageDescription</key>
-	<string>PNE Staff uses the camera to capture photos for requests and your profile.</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>PNE Staff needs photo access to attach images to requests.</string>
-	<key>NSMicrophoneUsageDescription</key>
-	<string>PNE Staff uses the microphone to record voice notes.</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>PNE Staff uses your location for attendance check-in.</string>
-	<!-- Background execution: FCM push, background fetch, and BGTaskScheduler processing. -->
+	<!-- Permission usage strings: only for permissions AppPermission requests.
+	     Notifications need none. Add a string together with its Podfile macro. -->
+	<!-- HTTPS only, no custom crypto: skips the export-compliance question on
+	     every TestFlight/App Store upload. -->
+	<!-- Crashlytics starts OFF; CrashReportingService.enable() turns it on
+	     for staging/prod release builds only. -->
+	<key>FirebaseCrashlyticsCollectionEnabled</key>
+	<false/>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<!-- Background execution: FCM push only. App Review 2.5.4 allows a
+	     background mode only for work the app really does, so `fetch`,
+	     `processing` and BGTaskSchedulerPermittedIdentifiers come back
+	     together with a real background task (steps in CLAUDE.md). -->
 	<key>UIBackgroundModes</key>
 	<array>
-		<string>fetch</string>
 		<string>remote-notification</string>
-		<string>processing</string>
-	</array>
-	<!-- Must match BackgroundTasks.*Unique (Dart) and AppDelegate registrations. -->
-	<key>BGTaskSchedulerPermittedIdentifiers</key>
-	<array>
-		<string>com.pneunited.pnestaffapp.periodic_sync</string>
-		<string>com.pneunited.pnestaffapp.processing</string>
 	</array>
 </dict>
 </plist>

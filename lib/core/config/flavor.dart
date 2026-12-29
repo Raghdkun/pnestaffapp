@@ -10,7 +10,7 @@ enum Flavor { dev, staging, prod }
 /// without importing entry-point code.
 @immutable
 class FlavorConfig {
-  const FlavorConfig({
+  const new({
     required this.flavor,
     required this.appName,
     required this.baseUrl,
@@ -18,7 +18,7 @@ class FlavorConfig {
     this.enableCrashReporting = true,
   });
 
-  factory FlavorConfig.dev() => const FlavorConfig(
+  factory dev() => const FlavorConfig(
     flavor: Flavor.dev,
     appName: 'PNE Staff Dev',
     baseUrl: 'https://authtesting.lcportal.cloud/api/v1',
@@ -26,14 +26,14 @@ class FlavorConfig {
     enableCrashReporting: false,
   );
 
-  factory FlavorConfig.staging() => const FlavorConfig(
+  factory staging() => const FlavorConfig(
     flavor: Flavor.staging,
     appName: 'PNE Staff Stg',
     baseUrl: 'https://authtesting.lcportal.cloud/api/v1',
     enableNetworkLogs: true,
   );
 
-  factory FlavorConfig.prod() => const FlavorConfig(
+  factory prod() => const FlavorConfig(
     flavor: Flavor.prod,
     appName: 'PNE Staff',
     baseUrl: 'https://auth.lcportal.cloud/api/v1',

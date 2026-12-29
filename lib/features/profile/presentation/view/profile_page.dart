@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pnestaffapp/core/extensions/context_extensions.dart';
 import 'package:pnestaffapp/core/theme/extensions/app_colors_x.dart';
 import 'package:pnestaffapp/core/theme/tokens/app_spacing.dart';
@@ -14,7 +14,7 @@ import 'package:pnestaffapp/features/auth/presentation/bloc/auth_state.dart';
 
 /// Read-only employee profile (the API has no employee self-update endpoint).
 class ProfilePage extends StatelessWidget {
-  const ProfilePage({super.key});
+  const new({super.key});
 
   Future<void> _refresh(BuildContext context) async {
     context.read<AuthBloc>().add(const AuthRefreshRequested());
@@ -106,7 +106,7 @@ class ProfilePage extends StatelessWidget {
 }
 
 class _ProfileSkeleton extends StatelessWidget {
-  const _ProfileSkeleton();
+  const new();
 
   @override
   Widget build(BuildContext context) {
@@ -131,7 +131,7 @@ class _ProfileSkeleton extends StatelessWidget {
 }
 
 class _StatusChip extends StatelessWidget {
-  const _StatusChip({required this.active});
+  const new({required this.active});
 
   final bool active;
 
@@ -152,7 +152,7 @@ class _StatusChip extends StatelessWidget {
 }
 
 class _StoreTile extends StatelessWidget {
-  const _StoreTile({required this.store});
+  const new({required this.store});
 
   final EmployeeStore store;
 
@@ -178,7 +178,7 @@ class _StoreTile extends StatelessWidget {
 }
 
 class _Avatar extends StatelessWidget {
-  const _Avatar({required this.name});
+  const new({required this.name});
 
   final String name;
 

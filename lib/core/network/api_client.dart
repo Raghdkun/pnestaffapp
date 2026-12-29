@@ -7,7 +7,7 @@ import 'package:pnestaffapp/core/network/dio_error_mapper.dart';
 /// the raw JSON into models; repositories wrap the calls in `guardAsync`.
 @lazySingleton
 class ApiClient {
-  ApiClient(this._dio);
+  new(this._dio);
 
   final Dio _dio;
 

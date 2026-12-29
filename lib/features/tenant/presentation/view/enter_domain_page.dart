@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pnestaffapp/core/di/injection.dart';
 import 'package:pnestaffapp/core/extensions/context_extensions.dart';
 import 'package:pnestaffapp/core/router/app_routes.dart';
@@ -18,7 +18,7 @@ import 'package:pnestaffapp/features/tenant/presentation/cubit/tenant_state.dart
 /// [TenantCubit.switchDomain]'s logout-first confirmation instead of being
 /// silently dropped).
 class EnterDomainPage extends StatelessWidget {
-  const EnterDomainPage({this.prefillDomain, super.key});
+  const new({this.prefillDomain, super.key});
 
   final String? prefillDomain;
 
@@ -32,7 +32,7 @@ class EnterDomainPage extends StatelessWidget {
 }
 
 class _EnterDomainView extends StatefulWidget {
-  const _EnterDomainView({this.prefillDomain});
+  const new({this.prefillDomain});
 
   final String? prefillDomain;
 

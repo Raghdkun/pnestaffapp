@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pnestaffapp/core/extensions/context_extensions.dart';
 import 'package:pnestaffapp/core/theme/tokens/app_spacing.dart';
 
 /// Friendly empty state (no data yet). Keep copy short and action-oriented.
 class EmptyView extends StatelessWidget {
-  const EmptyView({
+  const new({
     required this.title,
     this.subtitle,
     this.icon = Icons.inbox_outlined,
@@ -39,10 +39,7 @@ class EmptyView extends StatelessWidget {
                 ),
               ),
             ],
-            if (action != null) ...[
-              const Gap(AppSpacing.lg),
-              action!,
-            ],
+            if (action != null) ...[const Gap(AppSpacing.lg), action!],
           ],
         ),
       ),

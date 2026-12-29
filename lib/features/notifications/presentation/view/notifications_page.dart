@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:pnestaffapp/core/config/flavor.dart';
 import 'package:pnestaffapp/core/di/injection.dart';
 import 'package:pnestaffapp/core/extensions/context_extensions.dart';
 import 'package:pnestaffapp/core/notifications/notification_channels.dart';
@@ -8,10 +9,11 @@ import 'package:pnestaffapp/core/theme/tokens/app_spacing.dart';
 import 'package:pnestaffapp/core/widgets/empty_view.dart';
 import 'package:pnestaffapp/core/widgets/primary_button.dart';
 
-/// Demonstrates the notification system end-to-end. In a real feature these
-/// actions would be dispatched through a bloc; kept inline here for clarity.
+/// Notifications inbox (empty until the notifications API exists). The test
+/// buttons are a developer tool shown only in the dev flavor: store builds
+/// must not ship test UI (App Review 2.1, Play minimum functionality).
 class NotificationsPage extends StatelessWidget {
-  const NotificationsPage({super.key});
+  const new({super.key});
 
   Future<void> _sendTest(BuildContext context) async {
     // Capture context-dependent values before the async gap.
@@ -72,24 +74,25 @@ class NotificationsPage extends StatelessWidget {
               icon: Icons.notifications_none_rounded,
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: Column(
-              children: [
-                PrimaryButton(
-                  label: l10n.sendTestNotification,
-                  icon: Icons.send_rounded,
-                  onPressed: () => _sendTest(context),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                SecondaryButton(
-                  label: 'Schedule in 5 seconds',
-                  icon: Icons.schedule_rounded,
-                  onPressed: () => _scheduleTest(context),
-                ),
-              ],
+          if (getIt<FlavorConfig>().isDev)
+            Padding(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: Column(
+                children: [
+                  PrimaryButton(
+                    label: l10n.sendTestNotification,
+                    icon: Icons.send_rounded,
+                    onPressed: () => _sendTest(context),
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  SecondaryButton(
+                    label: 'Schedule in 5 seconds',
+                    icon: Icons.schedule_rounded,
+                    onPressed: () => _scheduleTest(context),
+                  ),
+                ],
+              ),
             ),
-          ),
         ],
       ),
     );

@@ -16,7 +16,7 @@ enum TenantSwitchResult { alreadyActive, applied, rejected, unverifiable }
 /// first constructed, without risking constructing them prematurely.
 @lazySingleton
 class TenantDomainResolver {
-  TenantDomainResolver(
+  new(
     this._endpoints,
     this._allowlist,
     this._tokenStorage,

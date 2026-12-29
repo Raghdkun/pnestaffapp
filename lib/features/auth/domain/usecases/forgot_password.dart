@@ -4,7 +4,7 @@ import 'package:pnestaffapp/features/auth/domain/repositories/auth_repository.da
 
 @injectable
 class ForgotPassword {
-  const ForgotPassword(this._repository);
+  const new(this._repository);
 
   final AuthRepository _repository;
 

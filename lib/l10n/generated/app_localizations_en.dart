@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -260,4 +261,42 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get domainCheckFailed =>
       'Couldn\'t verify that domain. Check your connection and try again.';
+
+  @override
+  String employeeIdValue(int id) {
+    return 'Employee #$id';
+  }
+
+  @override
+  String activeStoresCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count active stores',
+      one: '1 active store',
+      zero: 'No active stores',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String storeNumberValue(String number) {
+    return 'Store $number';
+  }
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get openLinkFailed => 'Couldn\'t open the link.';
+
+  @override
+  String get notificationsSettingSubtitle => 'Allow alerts and reminders';
+
+  @override
+  String get notificationsEnabled => 'Notifications are on';
+
+  @override
+  String get notificationsDenied =>
+      'Notifications are off. You can turn them on in system settings.';
 }

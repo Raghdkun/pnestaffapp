@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pnestaffapp/core/extensions/context_extensions.dart';
 import 'package:pnestaffapp/core/theme/cubit/theme_cubit.dart';
 import 'package:pnestaffapp/core/theme/cubit/theme_state.dart';
@@ -11,7 +11,7 @@ import 'package:pnestaffapp/core/theme/tokens/app_typography.dart';
 /// Live theming controls. Every change goes through [ThemeCubit], which persists
 /// it (HydratedBloc) and rebuilds `MaterialApp` with fresh `ThemeData`.
 class AppearancePage extends StatelessWidget {
-  const AppearancePage({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -102,7 +102,7 @@ class AppearancePage extends StatelessWidget {
 }
 
 class _SectionLabel extends StatelessWidget {
-  const _SectionLabel(this.text);
+  const new(this.text);
 
   final String text;
 

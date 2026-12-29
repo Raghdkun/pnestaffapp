@@ -37,7 +37,6 @@ linter:
     prefer_relative_imports: false
     # flutter_bloc + immutable state sometimes needs these off.
     avoid_final_parameters: false
-    one_member_abstracts: false
     # Doc comments reference types across files without importing them.
     comment_references: false
     # pubspec dependencies are grouped by concern, not alphabetized.

@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pnestaffapp/core/theme/cubit/theme_state.dart';
 import 'package:pnestaffapp/core/theme/theme_presets.dart';
 
@@ -8,7 +8,7 @@ import 'package:pnestaffapp/core/theme/theme_presets.dart';
 /// so any screen (e.g. appearance settings) can drive the app's look.
 @lazySingleton
 class ThemeCubit extends HydratedCubit<ThemeState> {
-  ThemeCubit() : super(const ThemeState());
+  new() : super(const ThemeState());
 
   /// Text-scale bounds (accessibility-safe).
   static const double minTextScale = 0.8;
@@ -22,11 +22,8 @@ class ThemeCubit extends HydratedCubit<ThemeState> {
   void setFontFamily(String? fontFamily) =>
       emit(state.copyWith(fontFamily: fontFamily));
 
-  void setTextScale(double scale) => emit(
-    state.copyWith(
-      textScale: scale.clamp(minTextScale, maxTextScale),
-    ),
-  );
+  void setTextScale(double scale) =>
+      emit(state.copyWith(textScale: scale.clamp(minTextScale, maxTextScale)));
 
   void reset() => emit(const ThemeState());
 

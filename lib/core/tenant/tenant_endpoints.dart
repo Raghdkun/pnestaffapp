@@ -19,7 +19,7 @@ const String defaultTenantDomain = 'lcportal.cloud';
 /// live `Dio` instances' `baseUrl` in sync without rebuilding the DI graph.
 @lazySingleton
 class TenantEndpoints {
-  TenantEndpoints(this._flavorConfig, this._storage)
+  new(this._flavorConfig, this._storage)
     : _activeDomain = _storage.readActiveDomain() ?? defaultTenantDomain;
 
   final FlavorConfig _flavorConfig;
@@ -42,7 +42,9 @@ class TenantEndpoints {
     final useTestingHost =
         _activeDomain == defaultTenantDomain &&
         (_flavorConfig.isDev || _flavorConfig.isStaging);
-    return useTestingHost ? 'authtesting.$_activeDomain' : 'auth.$_activeDomain';
+    return useTestingHost
+        ? 'authtesting.$_activeDomain'
+        : 'auth.$_activeDomain';
   }
 
   Uri get authBaseUrl => Uri.parse('https://$_authHost/api/v1');

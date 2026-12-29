@@ -23,7 +23,7 @@ enum AppNotificationChannel {
     importance: Importance.high,
   );
 
-  const AppNotificationChannel({
+  new({
     required this.id,
     required this.name,
     required this.description,

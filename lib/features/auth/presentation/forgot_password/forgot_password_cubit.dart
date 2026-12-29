@@ -9,11 +9,8 @@ import 'package:pnestaffapp/features/auth/presentation/forgot_password/forgot_pa
 /// Drives the reset flow: request OTP → verify OTP → set new password → done.
 @injectable
 class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
-  ForgotPasswordCubit(
-    this._forgotPassword,
-    this._verifyResetOtp,
-    this._resetPassword,
-  ) : super(const ForgotPasswordState());
+  new(this._forgotPassword, this._verifyResetOtp, this._resetPassword)
+    : super(const ForgotPasswordState());
 
   final ForgotPassword _forgotPassword;
   final VerifyResetOtp _verifyResetOtp;

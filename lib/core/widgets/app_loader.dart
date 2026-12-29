@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pnestaffapp/core/extensions/context_extensions.dart';
 import 'package:pnestaffapp/core/theme/tokens/app_spacing.dart';
 
 /// Centered progress indicator with an optional caption.
 class AppLoader extends StatelessWidget {
-  const AppLoader({this.message, super.key});
+  const new({this.message, super.key});
 
   final String? message;
 
