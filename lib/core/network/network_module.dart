@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:dio_smart_retry/dio_smart_retry.dart';
+import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:pnestaffapp/core/config/flavor.dart';
 import 'package:pnestaffapp/core/constants/app_constants.dart';
@@ -40,10 +41,12 @@ abstract class NetworkModule {
       ),
     );
 
-    if (config.enableNetworkLogs) {
-      dio.interceptors.add(
-        PrettyDioLogger(requestHeader: true, requestBody: true, maxWidth: 100),
-      );
+    // HTTP logging is debug-only. Even when a flavor enables it, a release
+    // build never logs: request bodies carry the login password and headers
+    // carry the bearer token, and release logs are readable on the device.
+    // Headers are never logged for the same reason.
+    if (config.enableNetworkLogs && kDebugMode) {
+      dio.interceptors.add(PrettyDioLogger(requestBody: true, maxWidth: 100));
     }
 
     tenantEndpoints.onDomainChanged.listen(

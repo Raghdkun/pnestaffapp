@@ -564,6 +564,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t verify that domain. Check your connection and try again.'**
   String get domainCheckFailed;
+
+  /// No description provided for @employeeIdValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Employee #{id}'**
+  String employeeIdValue(int id);
+
+  /// No description provided for @activeStoresCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No active stores} =1{1 active store} other{{count} active stores}}'**
+  String activeStoresCount(int count);
+
+  /// No description provided for @storeNumberValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Store {number}'**
+  String storeNumberValue(String number);
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @openLinkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the link.'**
+  String get openLinkFailed;
+
+  /// No description provided for @notificationsSettingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow alerts and reminders'**
+  String get notificationsSettingSubtitle;
+
+  /// No description provided for @notificationsEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are on'**
+  String get notificationsEnabled;
+
+  /// No description provided for @notificationsDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off. You can turn them on in system settings.'**
+  String get notificationsDenied;
 }
 
 class _AppLocalizationsDelegate

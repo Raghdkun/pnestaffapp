@@ -9,6 +9,7 @@ import 'package:pnestaffapp/core/theme/tokens/app_spacing.dart';
 import 'package:pnestaffapp/core/widgets/app_text_field.dart';
 import 'package:pnestaffapp/core/widgets/fade_slide_in.dart';
 import 'package:pnestaffapp/core/widgets/primary_button.dart';
+import 'package:pnestaffapp/core/widgets/privacy_policy_link.dart';
 import 'package:pnestaffapp/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:pnestaffapp/features/auth/presentation/bloc/auth_event.dart';
 import 'package:pnestaffapp/features/auth/presentation/bloc/auth_state.dart';
@@ -137,6 +138,8 @@ class _LoginPageState extends State<LoginPage> {
                             isLoading: state.isSubmitting,
                             onPressed: _submit,
                           ),
+                          const Gap(AppSpacing.md),
+                          const Center(child: PrivacyPolicyLink()),
                         ],
                       ),
                     ),

@@ -22,6 +22,7 @@ import 'package:pnestaffapp/core/background/background_task_service.dart'
 import 'package:pnestaffapp/core/config/flavor.dart' as _i175;
 import 'package:pnestaffapp/core/device/device_info_service.dart' as _i341;
 import 'package:pnestaffapp/core/di/register_module.dart' as _i781;
+import 'package:pnestaffapp/core/error/crash_reporting_service.dart' as _i879;
 import 'package:pnestaffapp/core/network/api_client.dart' as _i428;
 import 'package:pnestaffapp/core/network/interceptors/auth_interceptor.dart'
     as _i330;
@@ -136,6 +137,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i878.KeyValueStorage>(
       () => _i318.PreferencesService(gh<_i460.SharedPreferences>()),
+    );
+    gh.lazySingleton<_i879.CrashReportingService>(
+      () => _i879.CrashReportingService(gh<_i175.FlavorConfig>()),
     );
     gh.lazySingleton<_i341.DeviceInfoService>(
       () => _i341.DeviceInfoService(gh<_i123.SecureStorageService>()),

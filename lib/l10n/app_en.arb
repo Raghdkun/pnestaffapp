@@ -32,7 +32,9 @@
   "@greeting": {
     "description": "Greeting with the user's name.",
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "genericErrorMessage": "Something went wrong. Please try again.",
@@ -44,7 +46,9 @@
   "passwordTooShort": "Password must be at least {min} characters.",
   "@passwordTooShort": {
     "placeholders": {
-      "min": { "type": "int" }
+      "min": {
+        "type": "int"
+      }
     }
   },
   "emptyNotifications": "You're all caught up.",
@@ -57,7 +61,9 @@
   "otpPrompt": "We sent a verification code to {email}. Enter it below.",
   "@otpPrompt": {
     "placeholders": {
-      "email": { "type": "String" }
+      "email": {
+        "type": "String"
+      }
     }
   },
   "otpLabel": "Verification code",
@@ -91,7 +97,9 @@
   "signingInTo": "Signing in to {domain}",
   "@signingInTo": {
     "placeholders": {
-      "domain": { "type": "String" }
+      "domain": {
+        "type": "String"
+      }
     }
   },
   "notYourCompany": "Not your company?",
@@ -102,5 +110,34 @@
   "invalidDomain": "Enter a valid domain.",
   "continueButton": "Continue",
   "domainNotRecognized": "We don't recognize that company domain. Contact your administrator.",
-  "domainCheckFailed": "Couldn't verify that domain. Check your connection and try again."
+  "domainCheckFailed": "Couldn't verify that domain. Check your connection and try again.",
+  "employeeIdValue": "Employee #{id}",
+  "@employeeIdValue": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "activeStoresCount": "{count, plural, =0{No active stores} =1{1 active store} other{{count} active stores}}",
+  "@activeStoresCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "storeNumberValue": "Store {number}",
+  "@storeNumberValue": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyPolicy": "Privacy policy",
+  "openLinkFailed": "Couldn't open the link.",
+  "notificationsSettingSubtitle": "Allow alerts and reminders",
+  "notificationsEnabled": "Notifications are on",
+  "notificationsDenied": "Notifications are off. You can turn them on in system settings."
 }

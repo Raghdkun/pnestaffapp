@@ -42,7 +42,9 @@ class PushNotificationService {
     // Push must never break app startup (e.g. getToken throws on an iOS
     // simulator without APNs), so the whole flow is guarded.
     try {
-      await requestPermission();
+      // No permission prompt here: it would land on the login screen at first
+      // launch. NotificationPermissionPrompt asks after sign-in. Neither
+      // platform needs the permission to issue a registration token.
       await _syncToken();
 
       // ignore: deprecated_member_use, see _syncToken.

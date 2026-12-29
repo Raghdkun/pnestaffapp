@@ -1,7 +1,6 @@
 import Flutter
 import UIKit
 import UserNotifications
-import workmanager_apple
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
@@ -9,15 +8,13 @@ import workmanager_apple
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-    // Background task identifiers — must match BGTaskSchedulerPermittedIdentifiers
-    // in Info.plist and BackgroundTasks.*Unique in Dart.
-    WorkmanagerPlugin.registerBGProcessingTask(
-      withIdentifier: "com.pneunited.pnestaffapp.processing"
-    )
-    WorkmanagerPlugin.registerPeriodicTask(
-      withIdentifier: "com.pneunited.pnestaffapp.periodic_sync",
-      frequency: NSNumber(value: 3600)
-    )
+    // No iOS background tasks are registered yet: the Dart tasks are stubs and
+    // App Review 2.5.4 rejects background modes the app doesn't use. When a
+    // real task lands, register it here with WorkmanagerPlugin
+    // (registerPeriodicTask / registerBGProcessingTask) AND add its id to
+    // BGTaskSchedulerPermittedIdentifiers plus `fetch`/`processing` to
+    // UIBackgroundModes in Info.plist; registering an id that Info.plist
+    // doesn't permit crashes at launch.
 
     // Show local/FCM notifications while the app is in the foreground.
     if #available(iOS 10.0, *) {

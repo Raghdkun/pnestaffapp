@@ -46,3 +46,15 @@ app.*.map.json
 
 # Local testing screenshots
 /screenshots/
+
+# Release signing secrets (see android/key.properties.example)
+/android/key.properties
+*.jks
+*.keystore
+# Android Gradle output
+/android/build/
+/android/.kotlin/
+
+# Compile-time secrets (envied). Copy .env.example to .env locally; CI does it.
+/.env
+lib/core/config/env.g.dart

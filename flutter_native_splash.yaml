@@ -1,0 +1,10 @@
+# Native launch screen. Generate with: dart run flutter_native_splash:create
+# Shown only until Flutter draws its first frame.
+flutter_native_splash:
+  color: "#FFFFFF"
+  color_dark: "#121212"
+  image: "assets/branding/splash_logo.png"
+  android_12:
+    color: "#FFFFFF"
+    color_dark: "#121212"
+    image: "assets/branding/splash_logo.png"
