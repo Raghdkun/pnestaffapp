@@ -14,13 +14,10 @@ abstract interface class AppLogger {
 @LazySingleton(as: AppLogger)
 class AppLoggerImpl implements AppLogger {
   /// Verbose in debug/profile; warnings-and-above in release builds.
-  AppLoggerImpl()
+  new()
     : _logger = Logger(
         level: kReleaseMode ? Level.warning : Level.debug,
-        printer: PrettyPrinter(
-          methodCount: 0,
-          lineLength: 100,
-        ),
+        printer: PrettyPrinter(methodCount: 0, lineLength: 100),
       );
 
   final Logger _logger;

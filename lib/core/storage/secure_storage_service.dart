@@ -5,7 +5,7 @@ import 'package:injectable/injectable.dart';
 /// Android). Use for tokens and any other secrets — never for large blobs.
 @lazySingleton
 class SecureStorageService {
-  SecureStorageService(this._storage);
+  new(this._storage);
 
   final FlutterSecureStorage _storage;
 

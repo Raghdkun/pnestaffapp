@@ -36,20 +36,13 @@ abstract class NetworkModule {
       RetryInterceptor(
         dio: dio,
         retries: 2,
-        retryDelays: const [
-          Duration(seconds: 1),
-          Duration(seconds: 2),
-        ],
+        retryDelays: const [Duration(seconds: 1), Duration(seconds: 2)],
       ),
     );
 
     if (config.enableNetworkLogs) {
       dio.interceptors.add(
-        PrettyDioLogger(
-          requestHeader: true,
-          requestBody: true,
-          maxWidth: 100,
-        ),
+        PrettyDioLogger(requestHeader: true, requestBody: true, maxWidth: 100),
       );
     }
 

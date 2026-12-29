@@ -1,18 +1,18 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pnestaffapp/core/theme/theme_presets.dart';
 
 /// Persisted appearance settings. Any change emits a new state, which rebuilds
 /// `MaterialApp` with fresh `ThemeData` — restyling the whole app live.
 class ThemeState extends Equatable {
-  const ThemeState({
+  const new({
     this.themeMode = ThemeMode.system,
     this.preset = AppThemePreset.pne,
     this.fontFamily,
     this.textScale = 1.0,
   });
 
-  factory ThemeState.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return ThemeState(
       themeMode:
           ThemeMode.values.asNameMap()[json['themeMode']] ?? ThemeMode.system,

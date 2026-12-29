@@ -3,7 +3,7 @@ import 'package:equatable/equatable.dart';
 enum TenantStatus { idle, validating, success, rejected, unverifiable }
 
 class TenantState extends Equatable {
-  const TenantState({
+  const new({
     this.status = TenantStatus.idle,
     this.activeDomain = 'lcportal.cloud',
   });

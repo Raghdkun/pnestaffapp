@@ -13,7 +13,7 @@ import 'package:pnestaffapp/core/utils/app_logger.dart';
 /// session is cleared and [SessionExpiredNotifier] fires so the app signs out.
 @lazySingleton
 class AuthInterceptor extends Interceptor {
-  AuthInterceptor(
+  new(
     this._tokenStorage,
     this._sessionExpired,
     this._tenantEndpoints,

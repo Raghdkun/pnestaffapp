@@ -4,7 +4,7 @@ import 'package:equatable/equatable.dart';
 enum ForgotStep { email, otp, password, done }
 
 class ForgotPasswordState extends Equatable {
-  const ForgotPasswordState({
+  const new({
     this.step = ForgotStep.email,
     this.email = '',
     this.otp = '',

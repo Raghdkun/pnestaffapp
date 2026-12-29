@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pnestaffapp/core/responsive/breakpoints.dart';
 import 'package:pnestaffapp/core/responsive/responsive_builder.dart';
 
 /// One navigation destination, rendered as a bottom-bar item on phones and a
 /// rail item on tablets/desktop.
 class AdaptiveDestination {
-  const AdaptiveDestination({
+  const new({
     required this.icon,
     required this.selectedIcon,
     required this.label,
@@ -20,7 +20,7 @@ class AdaptiveDestination {
 /// [NavigationRail] on medium/expanded, and an extended rail on large widths.
 /// Wrap a `StatefulShellRoute` body with this to get one nav model everywhere.
 class AdaptiveNavShell extends StatelessWidget {
-  const AdaptiveNavShell({
+  const new({
     required this.destinations,
     required this.currentIndex,
     required this.onDestinationSelected,
@@ -100,7 +100,7 @@ class AdaptiveNavShell extends StatelessWidget {
 /// Two-pane master/detail layout: side-by-side on [minBreakpoint]+, otherwise
 /// just the primary pane (push the detail as a route on phones).
 class AdaptiveTwoPane extends StatelessWidget {
-  const AdaptiveTwoPane({
+  const new({
     required this.primary,
     required this.secondary,
     this.primaryFlex = 2,

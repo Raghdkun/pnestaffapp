@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pnestaffapp/core/extensions/context_extensions.dart';
 import 'package:pnestaffapp/core/responsive/responsive_builder.dart';
 import 'package:pnestaffapp/core/responsive/responsive_value.dart';
@@ -13,7 +13,7 @@ import 'package:pnestaffapp/features/auth/domain/entities/employee.dart';
 import 'package:pnestaffapp/features/auth/presentation/bloc/auth_bloc.dart';
 
 class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +64,7 @@ class HomePage extends StatelessWidget {
 }
 
 class _QuickActionsGrid extends StatelessWidget {
-  const _QuickActionsGrid();
+  const new();
 
   static const _actions = <_QuickAction>[
     _QuickAction(Icons.access_time_rounded, 'Attendance'),
@@ -97,13 +97,13 @@ class _QuickActionsGrid extends StatelessWidget {
 }
 
 class _QuickAction {
-  const _QuickAction(this.icon, this.label);
+  const new(this.icon, this.label);
   final IconData icon;
   final String label;
 }
 
 class _QuickActionCard extends StatelessWidget {
-  const _QuickActionCard({required this.action});
+  const new({required this.action});
 
   final _QuickAction action;
 

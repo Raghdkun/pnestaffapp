@@ -16,7 +16,7 @@ import 'package:pnestaffapp/features/auth/presentation/bloc/auth_state.dart';
 /// one instance; `GoRouter.refreshListenable` watches its stream.
 @lazySingleton
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
-  AuthBloc(
+  new(
     this._login,
     this._logout,
     this._getCurrentUser,
@@ -57,10 +57,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       (failure) {
         if (failure is AuthFailure) {
           emit(
-            state.copyWith(
-              status: AuthStatus.unauthenticated,
-              employee: null,
-            ),
+            state.copyWith(status: AuthStatus.unauthenticated, employee: null),
           );
         }
       },

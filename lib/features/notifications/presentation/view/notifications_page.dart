@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pnestaffapp/core/di/injection.dart';
 import 'package:pnestaffapp/core/extensions/context_extensions.dart';
 import 'package:pnestaffapp/core/notifications/notification_channels.dart';
@@ -11,7 +11,7 @@ import 'package:pnestaffapp/core/widgets/primary_button.dart';
 /// Demonstrates the notification system end-to-end. In a real feature these
 /// actions would be dispatched through a bloc; kept inline here for clarity.
 class NotificationsPage extends StatelessWidget {
-  const NotificationsPage({super.key});
+  const new({super.key});
 
   Future<void> _sendTest(BuildContext context) async {
     // Capture context-dependent values before the async gap.

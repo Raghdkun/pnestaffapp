@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Semantic brand colors that live *outside* Material's [ColorScheme]
 /// (success/warning/info + a brand accent). Registered into `ThemeData.extensions`
@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 /// Read via `context.colors` (see the extension at the bottom of this file).
 @immutable
 class AppColorsX extends ThemeExtension<AppColorsX> {
-  const AppColorsX({
+  const new({
     required this.success,
     required this.onSuccess,
     required this.warning,

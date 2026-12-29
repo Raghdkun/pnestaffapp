@@ -13,12 +13,7 @@ import 'package:pnestaffapp/features/auth/domain/repositories/auth_repository.da
 
 @LazySingleton(as: AuthRepository)
 class AuthRepositoryImpl implements AuthRepository {
-  AuthRepositoryImpl(
-    this._remote,
-    this._tokenStorage,
-    this._storage,
-    this._deviceInfo,
-  );
+  new(this._remote, this._tokenStorage, this._storage, this._deviceInfo);
 
   final AuthRemoteDataSource _remote;
   final TokenStorage _tokenStorage;

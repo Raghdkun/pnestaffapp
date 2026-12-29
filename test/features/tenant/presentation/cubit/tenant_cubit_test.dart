@@ -16,17 +16,17 @@ import 'package:pnestaffapp/features/auth/presentation/bloc/auth_state.dart';
 import 'package:pnestaffapp/features/tenant/presentation/cubit/tenant_cubit.dart';
 import 'package:pnestaffapp/features/tenant/presentation/cubit/tenant_state.dart';
 
-class _MockTenantDomainResolver extends Mock implements TenantDomainResolver {}
+class _MockTenantDomainResolver extends Mock implements TenantDomainResolver;
 
-class _MockTenantEndpoints extends Mock implements TenantEndpoints {}
+class _MockTenantEndpoints extends Mock implements TenantEndpoints;
 
-class _MockLogin extends Mock implements Login {}
+class _MockLogin extends Mock implements Login;
 
-class _MockLogout extends Mock implements Logout {}
+class _MockLogout extends Mock implements Logout;
 
-class _MockGetCurrentUser extends Mock implements GetCurrentUser {}
+class _MockGetCurrentUser extends Mock implements GetCurrentUser;
 
-class _MockGetProfile extends Mock implements GetProfile {}
+class _MockGetProfile extends Mock implements GetProfile;
 
 void main() {
   late _MockTenantDomainResolver resolver;
@@ -59,8 +59,13 @@ void main() {
 
   tearDown(() => sessionExpired.dispose());
 
-  AuthBloc buildAuthBloc() =>
-      AuthBloc(_MockLogin(), logout, getCurrentUser, getProfile, sessionExpired);
+  AuthBloc buildAuthBloc() => AuthBloc(
+    _MockLogin(),
+    logout,
+    getCurrentUser,
+    getProfile,
+    sessionExpired,
+  );
 
   test('not authenticated: applies directly, no logout dispatched', () async {
     when(getCurrentUser.call)

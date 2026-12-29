@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pnestaffapp/core/widgets/primary_button.dart';
 
 void main() {
@@ -22,8 +22,9 @@ void main() {
       expect(tapped, isTrue);
     });
 
-    testWidgets('shows a spinner and blocks taps while loading',
-        (tester) async {
+    testWidgets('shows a spinner and blocks taps while loading', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(

@@ -1,12 +1,12 @@
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pnestaffapp/core/extensions/context_extensions.dart';
 import 'package:pnestaffapp/core/theme/tokens/app_spacing.dart';
 
 /// Full-screen error state with an optional retry action. Feed it the message
 /// from a `Failure` so it stays layer-agnostic.
 class ErrorView extends StatelessWidget {
-  const ErrorView({
+  const new({
     required this.message,
     this.onRetry,
     this.icon = Icons.error_outline_rounded,

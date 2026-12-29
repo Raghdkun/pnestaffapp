@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pnestaffapp/core/extensions/context_extensions.dart';
 import 'package:pnestaffapp/core/router/app_routes.dart';
 import 'package:pnestaffapp/core/theme/tokens/app_radii.dart';
@@ -18,7 +18,7 @@ import 'package:pnestaffapp/features/tenant/presentation/cubit/tenant_state.dart
 /// Employee sign-in (employee id + password). On success the router's auth guard
 /// redirects to /home. Errors surface as a snackbar.
 class LoginPage extends StatefulWidget {
-  const LoginPage({super.key});
+  const new({super.key});
 
   @override
   State<LoginPage> createState() => _LoginPageState();
@@ -167,7 +167,7 @@ class _LoginPageState extends State<LoginPage> {
 /// "Signing in to `<domain>`" + a "not your company?" affordance, so it's
 /// always visible which backend the app is about to send credentials to.
 class _TenantBanner extends StatelessWidget {
-  const _TenantBanner();
+  const new();
 
   @override
   Widget build(BuildContext context) {
@@ -197,7 +197,7 @@ class _TenantBanner extends StatelessWidget {
 
 /// Rounded brand tile used as the login header mark.
 class _BrandMark extends StatelessWidget {
-  const _BrandMark();
+  const new();
 
   @override
   Widget build(BuildContext context) {

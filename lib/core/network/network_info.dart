@@ -12,7 +12,7 @@ abstract interface class NetworkInfo {
 
 @LazySingleton(as: NetworkInfo)
 class NetworkInfoImpl implements NetworkInfo {
-  NetworkInfoImpl(this._connectivity);
+  new(this._connectivity);
 
   final Connectivity _connectivity;
 

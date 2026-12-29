@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Full-width primary action button with a built-in loading state and a subtle
 /// scale-on-press micro-interaction. Styling comes from `filledButtonTheme`.
 class PrimaryButton extends StatefulWidget {
-  const PrimaryButton({
+  const new({
     required this.label,
     required this.onPressed,
     this.isLoading = false,
@@ -80,7 +80,7 @@ class _PrimaryButtonState extends State<PrimaryButton> {
 
 /// Full-width secondary (outlined) action button.
 class SecondaryButton extends StatelessWidget {
-  const SecondaryButton({
+  const new({
     required this.label,
     required this.onPressed,
     this.icon,
@@ -99,10 +99,7 @@ class SecondaryButton extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (icon != null) ...[
-            Icon(icon, size: 20),
-            const SizedBox(width: 8),
-          ],
+          if (icon != null) ...[Icon(icon, size: 20), const SizedBox(width: 8)],
           Text(label),
         ],
       ),

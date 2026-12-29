@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pnestaffapp/core/extensions/context_extensions.dart';
 import 'package:pnestaffapp/core/responsive/adaptive_scaffold.dart';
 
@@ -7,7 +7,7 @@ import 'package:pnestaffapp/core/responsive/adaptive_scaffold.dart';
 /// app shows a bottom bar on phones and a navigation rail on tablets/desktop —
 /// automatically, from the same destination list.
 class AppShell extends StatelessWidget {
-  const AppShell({required this.navigationShell, super.key});
+  const new({required this.navigationShell, super.key});
 
   final StatefulNavigationShell navigationShell;
 

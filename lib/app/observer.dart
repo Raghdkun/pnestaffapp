@@ -5,7 +5,7 @@ import 'package:pnestaffapp/core/utils/app_logger.dart';
 /// Global bloc diagnostics. Uncaught bloc errors are logged centrally (and can
 /// be forwarded to Crashlytics from here).
 class AppBlocObserver extends BlocObserver {
-  const AppBlocObserver();
+  const new();
 
   @override
   void onError(BlocBase<dynamic> bloc, Object error, StackTrace stackTrace) {

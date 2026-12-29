@@ -6,7 +6,7 @@ import 'package:pnestaffapp/core/storage/secure_storage_service.dart';
 /// router's auth guard, and the auth feature all read/write session state here.
 @lazySingleton
 class TokenStorage {
-  TokenStorage(this._secure);
+  new(this._secure);
 
   final SecureStorageService _secure;
 

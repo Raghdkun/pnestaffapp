@@ -8,12 +8,7 @@ import 'package:pnestaffapp/core/responsive/breakpoints.dart';
 ///     .resolve(context.breakpoint);
 /// ```
 class ResponsiveValue<T> {
-  const ResponsiveValue({
-    required this.compact,
-    this.medium,
-    this.expanded,
-    this.large,
-  });
+  const new({required this.compact, this.medium, this.expanded, this.large});
 
   final T compact;
   final T? medium;

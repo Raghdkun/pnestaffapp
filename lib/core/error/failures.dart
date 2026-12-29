@@ -3,7 +3,7 @@ import 'package:equatable/equatable.dart';
 /// The user-facing, layer-agnostic error type carried by [Result]. Blocs pattern
 /// match on the concrete subtype (Dart 3 `switch`) to render the right message.
 sealed class Failure extends Equatable {
-  const Failure(this.message, {this.cause});
+  const new(this.message, {this.cause});
 
   final String message;
   final Object? cause;
@@ -13,11 +13,11 @@ sealed class Failure extends Equatable {
 }
 
 class NetworkFailure extends Failure {
-  const NetworkFailure([super.message = 'No internet connection']);
+  const new([super.message = 'No internet connection']);
 }
 
 class ServerFailure extends Failure {
-  const ServerFailure(super.message, {this.statusCode, super.cause});
+  const new(super.message, {this.statusCode, super.cause});
 
   final int? statusCode;
 
@@ -26,15 +26,15 @@ class ServerFailure extends Failure {
 }
 
 class CacheFailure extends Failure {
-  const CacheFailure([super.message = 'Cache error']);
+  const new([super.message = 'Cache error']);
 }
 
 class AuthFailure extends Failure {
-  const AuthFailure([super.message = 'Authentication failed']);
+  const new([super.message = 'Authentication failed']);
 }
 
 class ValidationFailure extends Failure {
-  const ValidationFailure(super.message, {this.fieldErrors});
+  const new(super.message, {this.fieldErrors});
 
   final Map<String, List<String>>? fieldErrors;
 
@@ -43,5 +43,5 @@ class ValidationFailure extends Failure {
 }
 
 class UnknownFailure extends Failure {
-  const UnknownFailure([super.message = 'Something went wrong']);
+  const new([super.message = 'Something went wrong']);
 }

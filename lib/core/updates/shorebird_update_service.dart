@@ -15,7 +15,7 @@ import 'package:shorebird_code_push/shorebird_code_push.dart';
 /// during development.
 @lazySingleton
 class ShorebirdUpdateService {
-  ShorebirdUpdateService(this._logger);
+  new(this._logger);
 
   final AppLogger _logger;
   final ShorebirdUpdater _updater = ShorebirdUpdater();

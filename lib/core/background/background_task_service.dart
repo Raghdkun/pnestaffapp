@@ -8,7 +8,7 @@ import 'package:workmanager/workmanager.dart';
 /// in DI; called from `bootstrap` and from settings/feature code.
 @lazySingleton
 class BackgroundTaskService {
-  BackgroundTaskService(this._logger);
+  new(this._logger);
 
   final AppLogger _logger;
 

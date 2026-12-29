@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A subtle entrance: fades in while sliding up a few px. Wrap screen content
 /// or list items to give the app a calm, professional sense of motion.
 class FadeSlideIn extends StatelessWidget {
-  const FadeSlideIn({
+  const new({
     required this.child,
     this.duration = const Duration(milliseconds: 420),
     this.offset = 14,

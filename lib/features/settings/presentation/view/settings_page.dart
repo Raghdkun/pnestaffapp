@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pnestaffapp/core/background/background_task_service.dart';
 import 'package:pnestaffapp/core/di/injection.dart';
 import 'package:pnestaffapp/core/extensions/context_extensions.dart';
@@ -10,7 +10,7 @@ import 'package:pnestaffapp/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:pnestaffapp/features/auth/presentation/bloc/auth_event.dart';
 
 class SettingsPage extends StatelessWidget {
-  const SettingsPage({super.key});
+  const new({super.key});
 
   Future<void> _requestNotifications(BuildContext context) async {
     final granted = await getIt<PermissionService>().request(

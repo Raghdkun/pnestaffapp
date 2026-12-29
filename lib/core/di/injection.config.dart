@@ -37,7 +37,7 @@ import 'package:pnestaffapp/core/notifications/notification_service.dart'
     as _i564;
 import 'package:pnestaffapp/core/notifications/push_notification_service.dart'
     as _i984;
-import 'package:pnestaffapp/core/permissions/permission_service.dart' as _i163;
+import 'package:pnestaffapp/core/permissions/permission_service.dart' as _i164;
 import 'package:pnestaffapp/core/router/app_router.dart' as _i660;
 import 'package:pnestaffapp/core/storage/key_value_storage.dart' as _i878;
 import 'package:pnestaffapp/core/storage/preferences_service.dart' as _i318;
@@ -60,7 +60,7 @@ import 'package:pnestaffapp/features/auth/domain/repositories/auth_repository.da
 import 'package:pnestaffapp/features/auth/domain/usecases/forgot_password.dart'
     as _i530;
 import 'package:pnestaffapp/features/auth/domain/usecases/get_current_user.dart'
-    as _i530;
+    as _i531;
 import 'package:pnestaffapp/features/auth/domain/usecases/get_profile.dart'
     as _i273;
 import 'package:pnestaffapp/features/auth/domain/usecases/login.dart' as _i534;
@@ -108,7 +108,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i718.NotificationRouter(),
       dispose: (i) => i.dispose(),
     );
-    gh.lazySingleton<_i163.PermissionService>(() => _i163.PermissionService());
+    gh.lazySingleton<_i164.PermissionService>(() => _i164.PermissionService());
     gh.lazySingleton<_i17.ThemeCubit>(() => _i17.ThemeCubit());
     gh.lazySingleton<_i361.Dio>(
       () => networkModule.allowlistDio(gh<_i175.FlavorConfig>()),
@@ -214,8 +214,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i530.ForgotPassword>(
       () => _i530.ForgotPassword(gh<_i589.AuthRepository>()),
     );
-    gh.factory<_i530.GetCurrentUser>(
-      () => _i530.GetCurrentUser(gh<_i589.AuthRepository>()),
+    gh.factory<_i531.GetCurrentUser>(
+      () => _i531.GetCurrentUser(gh<_i589.AuthRepository>()),
     );
     gh.factory<_i273.GetProfile>(
       () => _i273.GetProfile(gh<_i589.AuthRepository>()),
@@ -239,7 +239,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i353.AuthBloc(
         gh<_i534.Login>(),
         gh<_i143.Logout>(),
-        gh<_i530.GetCurrentUser>(),
+        gh<_i531.GetCurrentUser>(),
         gh<_i273.GetProfile>(),
         gh<_i433.SessionExpiredNotifier>(),
       ),

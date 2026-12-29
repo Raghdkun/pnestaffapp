@@ -18,7 +18,7 @@ extension ResponsiveContextX on BuildContext {
 /// Rebuilds its subtree against the local [Breakpoint] (from LayoutBuilder
 /// constraints, so it works inside split panes, not just full-screen).
 class ResponsiveBuilder extends StatelessWidget {
-  const ResponsiveBuilder({required this.builder, super.key});
+  const new({required this.builder, super.key});
 
   final Widget Function(BuildContext context, Breakpoint breakpoint) builder;
 
@@ -33,7 +33,7 @@ class ResponsiveBuilder extends StatelessWidget {
 
 /// Picks a whole widget by breakpoint; larger breakpoints fall back down.
 class ResponsiveLayout extends StatelessWidget {
-  const ResponsiveLayout({
+  const new({
     required this.compact,
     this.medium,
     this.expanded,

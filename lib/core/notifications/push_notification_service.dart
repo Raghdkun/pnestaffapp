@@ -24,7 +24,7 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 /// identical to local notifications.
 @lazySingleton
 class PushNotificationService {
-  PushNotificationService(
+  new(
     this._messaging,
     this._local,
     this._storage,
@@ -45,6 +45,7 @@ class PushNotificationService {
       await requestPermission();
       await _syncToken();
 
+      // ignore: deprecated_member_use, see _syncToken.
       _messaging.onTokenRefresh.listen(_saveToken);
       FirebaseMessaging.onMessage.listen(_onForegroundMessage);
       FirebaseMessaging.onMessageOpenedApp.listen(_onOpenedFromBackground);
@@ -67,9 +68,16 @@ class PushNotificationService {
         status == AuthorizationStatus.provisional;
   }
 
+  // ignore: deprecated_member_use, see _syncToken.
   Future<String?> getToken() => _messaging.getToken();
 
+  /// Uses the legacy FCM registration token on purpose. firebase_messaging 17
+  /// deprecates it in favour of `register()` + `onRegistered` (a Firebase
+  /// Installation ID), but enabling that switches the token API off and the
+  /// LC Portal login contract sends `fcm_token` as a registration token. Move
+  /// to FIDs only together with a backend change to FID-based sends.
   Future<void> _syncToken() async {
+    // ignore: deprecated_member_use, see above.
     final token = await _messaging.getToken();
     if (token != null) await _saveToken(token);
   }

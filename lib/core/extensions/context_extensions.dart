@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pnestaffapp/l10n/generated/app_localizations.dart';
 
 /// Common `Theme`/`MediaQuery`/l10n accessors so widgets read

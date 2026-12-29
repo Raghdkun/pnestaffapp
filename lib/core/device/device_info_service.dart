@@ -8,7 +8,7 @@ import 'package:pnestaffapp/core/storage/secure_storage_service.dart';
 
 /// Device metadata sent in the `device` object of the employee login request.
 class DeviceMetadata {
-  const DeviceMetadata({
+  const new({
     required this.deviceId,
     required this.platform,
     required this.model,
@@ -38,7 +38,7 @@ class DeviceMetadata {
 /// (Android no longer exposes a stable hardware id).
 @lazySingleton
 class DeviceInfoService {
-  DeviceInfoService(this._secure);
+  new(this._secure);
 
   final SecureStorageService _secure;
   final DeviceInfoPlugin _deviceInfo = DeviceInfoPlugin();

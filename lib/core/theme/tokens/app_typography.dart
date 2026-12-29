@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Typography tokens and the runtime-swappable font system.
 abstract final class AppTypography {
@@ -19,9 +19,8 @@ abstract final class AppTypography {
   /// colored for [colorScheme]. Falls back to the Material baseline for the
   /// brightness. Swapping [fontFamily] restyles the whole app.
   static TextTheme textTheme(ColorScheme colorScheme, String fontFamily) {
-    final base = Typography.material2021(
-      platform: TargetPlatform.iOS,
-    ).black.merge(ThemeData(brightness: colorScheme.brightness).textTheme);
+    final base = Typography.material2021(platform: TargetPlatform.iOS).black
+        .merge(ThemeData(brightness: colorScheme.brightness).textTheme);
     final themed = GoogleFonts.getTextTheme(fontFamily, base);
     // Tighten + weight the display/headline scale for a modern, confident feel.
     return themed

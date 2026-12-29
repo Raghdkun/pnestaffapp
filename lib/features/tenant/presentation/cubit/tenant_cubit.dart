@@ -17,7 +17,7 @@ import 'package:pnestaffapp/features/tenant/presentation/cubit/tenant_state.dart
 /// underneath an authenticated UI.
 @lazySingleton
 class TenantCubit extends Cubit<TenantState> {
-  TenantCubit(this._resolver, AuthBloc authBloc, TenantEndpoints endpoints)
+  new(this._resolver, AuthBloc authBloc, TenantEndpoints endpoints)
     : _authBloc = authBloc,
       super(TenantState(activeDomain: endpoints.activeDomain)) {
     _domainSub = endpoints.onDomainChanged.listen(

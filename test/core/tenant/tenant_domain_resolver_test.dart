@@ -8,16 +8,16 @@ import 'package:pnestaffapp/core/tenant/tenant_domain_resolver.dart';
 import 'package:pnestaffapp/core/tenant/tenant_endpoints.dart';
 import 'package:pnestaffapp/core/utils/app_logger.dart';
 
-class _MockTenantEndpoints extends Mock implements TenantEndpoints {}
+class _MockTenantEndpoints extends Mock implements TenantEndpoints;
 
 class _MockTenantAllowlistService extends Mock
-    implements TenantAllowlistService {}
+    implements TenantAllowlistService;
 
-class _MockTokenStorage extends Mock implements TokenStorage {}
+class _MockTokenStorage extends Mock implements TokenStorage;
 
-class _MockKeyValueStorage extends Mock implements KeyValueStorage {}
+class _MockKeyValueStorage extends Mock implements KeyValueStorage;
 
-class _MockAppLogger extends Mock implements AppLogger {}
+class _MockAppLogger extends Mock implements AppLogger;
 
 void main() {
   late _MockTenantEndpoints endpoints;
@@ -76,14 +76,17 @@ void main() {
     verifyNever(() => endpoints.setActiveDomain(any()));
   });
 
-  test('unverifiable: leaves the current session and tenant untouched', () async {
-    when(() => allowlist.validate('bmwgate.ai'))
-        .thenAnswer((_) async => AllowlistVerdict.unverifiable);
+  test(
+    'unverifiable: leaves the current session and tenant untouched',
+    () async {
+      when(() => allowlist.validate('bmwgate.ai'))
+          .thenAnswer((_) async => AllowlistVerdict.unverifiable);
 
-    final result = await resolver.applyIfValid('bmwgate.ai');
+      final result = await resolver.applyIfValid('bmwgate.ai');
 
-    expect(result, TenantSwitchResult.unverifiable);
-    verifyNever(tokenStorage.clear);
-    verifyNever(() => endpoints.setActiveDomain(any()));
-  });
+      expect(result, TenantSwitchResult.unverifiable);
+      verifyNever(tokenStorage.clear);
+      verifyNever(() => endpoints.setActiveDomain(any()));
+    },
+  );
 }

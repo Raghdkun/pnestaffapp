@@ -6,7 +6,7 @@ import 'package:pnestaffapp/features/auth/domain/entities/employee.dart';
 enum AuthStatus { unknown, authenticated, unauthenticated }
 
 class AuthState extends Equatable {
-  const AuthState({
+  const new({
     this.status = AuthStatus.unknown,
     this.employee,
     this.isSubmitting = false,

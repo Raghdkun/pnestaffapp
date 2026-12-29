@@ -17,11 +17,7 @@ enum AllowlistVerdict { allowed, rejected, unverifiable }
 /// request.
 @lazySingleton
 class TenantAllowlistService {
-  TenantAllowlistService(
-    @Named('allowlist') this._dio,
-    this._storage,
-    this._logger,
-  );
+  new(@Named('allowlist') this._dio, this._storage, this._logger);
 
   final Dio _dio;
   final TenantStorage _storage;

@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 
 /// One store the employee belongs to (replicated from the hiring system).
 class EmployeeStore extends Equatable {
-  const EmployeeStore({
+  const new({
     required this.storeNumber,
     this.status,
     this.active = false,
@@ -23,7 +23,7 @@ class EmployeeStore extends Equatable {
 /// Domain employee (maps the LC Portal `FullEmployee`). Roles/permissions are
 /// flattened to name lists for lightweight permission gating.
 class Employee extends Equatable {
-  const Employee({
+  const new({
     required this.id,
     required this.firstName,
     required this.lastName,

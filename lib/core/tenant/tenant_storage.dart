@@ -7,11 +7,12 @@ import 'package:pnestaffapp/core/storage/key_value_storage.dart';
 /// through [KeyValueStorage] rather than secure storage.
 @lazySingleton
 class TenantStorage {
-  TenantStorage(this._prefs);
+  new(this._prefs);
 
   final KeyValueStorage _prefs;
 
-  String? readActiveDomain() => _prefs.getString(StorageKeys.tenantActiveDomain);
+  String? readActiveDomain() =>
+      _prefs.getString(StorageKeys.tenantActiveDomain);
 
   Future<void> writeActiveDomain(String domain) =>
       _prefs.setString(StorageKeys.tenantActiveDomain, domain);

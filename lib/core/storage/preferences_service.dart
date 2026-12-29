@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// the instance is resolved eagerly at startup (see `RegisterModule`).
 @LazySingleton(as: KeyValueStorage)
 class PreferencesService implements KeyValueStorage {
-  PreferencesService(this._prefs);
+  new(this._prefs);
 
   final SharedPreferences _prefs;
 
